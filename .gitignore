@@ -1,0 +1,33 @@
+# Secrets — never commit these
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+**/credentials*.json
+
+# Build outputs
+target/
+dist/
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local databases / runtime state
+*.db
+*.db-journal
+agent-orchestrator/orchestrator.db
+agent-orchestrator/workspaces/
+agent-orchestrator/.venv/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Maven wrapper download cache
+.mvn/wrapper/maven-wrapper.jar

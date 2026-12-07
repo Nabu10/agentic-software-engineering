@@ -1,0 +1,34 @@
+body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f6f7f9; color: #1c2333; }
+.app { max-width: 1080px; margin: 0 auto; padding: 20px; }
+header h1 { margin: 0 0 4px; font-size: 26px; }
+header p { margin: 0 0 16px; color: #5a6478; }
+.card { background: #fff; border: 1px solid #e2e6ec; border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; }
+.grid { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; }
+@media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+textarea, input { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #c9d1dd; border-radius: 6px; font: inherit; }
+input { width: auto; }
+button { background: #1f6feb; color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; cursor: pointer; font: inherit; }
+button:disabled { opacity: .5; cursor: default; }
+button.secondary { background: #e8eef7; color: #1f3a5f; }
+button.danger { background: #dc322f; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.muted { color: #6b7688; }
+.error { background: #fdecea; color: #8f1d1a; border: 1px solid #f5c6c2; padding: 10px; border-radius: 8px; margin-bottom: 12px; }
+.wf-list { list-style: none; padding: 0; margin: 0; }
+.wf-list li { display: flex; gap: 8px; align-items: center; padding: 8px; border-radius: 6px; cursor: pointer; }
+.wf-list li:hover, .wf-list li.selected { background: #eef3fb; }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.tasks { list-style: none; padding: 0; }
+.task { border: 1px solid #e2e6ec; border-left: 4px solid #888; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; }
+.task.done { border-left-color: #859900; }
+.task.running { border-left-color: #b58900; }
+.task.failed { border-left-color: #dc322f; }
+.task-name { font-weight: 600; display: block; }
+.task-meta { font-size: 13px; color: #5a6478; }
+.task-note { font-size: 13px; margin-top: 4px; white-space: pre-wrap; word-break: break-word; }
+.task-error { color: #dc322f; font-size: 13px; margin-top: 4px; }
+.audit { font-size: 13px; max-height: 260px; overflow: auto; }
+.audit li { margin-bottom: 4px; }
+.clarify, .approve { background: #fff8e6; border: 1px solid #f0d48a; border-radius: 8px; padding: 12px; margin: 12px 0; }
+.approve { background: #eef6ff; border-color: #9cc3f5; }
+footer { text-align: center; margin: 24px 0; font-size: 13px; }

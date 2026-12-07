@@ -1,0 +1,50 @@
+# Local run with real PostgreSQL (optional — the default local run uses H2
+# for the shortener and SQLite for the orchestrator, no Docker needed).
+# Usage: docker compose up --build
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: urlshortener
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app-dev-only
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  url-shortener:
+    build: ./url-shortener
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DATABASE_URL: jdbc:postgresql://postgres:5432/urlshortener
+      DATABASE_USERNAME: app
+      DATABASE_PASSWORD: app-dev-only
+      PORT: 8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+
+  orchestrator:
+    build: ./agent-orchestrator
+    environment:
+      DATABASE_URL: postgresql://app:app-dev-only@postgres:5432/urlshortener
+      ORCHESTRATOR_SOURCE_DIR: /repo/url-shortener
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./url-shortener:/repo/url-shortener:ro
+    depends_on:
+      - postgres
+
+  frontend:
+    build: ./frontend
+    environment:
+      VITE_ORCHESTRATOR_URL: http://localhost:8000
+      VITE_SHORTENER_URL: http://localhost:8080
+    ports:
+      - "5173:5173"
+
+volumes:
+  pgdata:
