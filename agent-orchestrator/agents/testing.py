@@ -30,9 +30,9 @@ def default_command() -> list[str]:
         return os.environ["ORCHESTRATOR_TEST_COMMAND"].split()
     mvn = _find_maven()
     if mvn is None:
-        return ["mvn", "-o", "test"]  # will surface as "not found" with guidance
+        return ["mvn", "test"]  # will surface as "not found" with guidance
     m2 = Path.home() / ".m2" / "repository"
-    return [mvn, "-o", f"-Dmaven.repo.local={m2}", "test"]
+    return [mvn, f"-Dmaven.repo.local={m2}", "test"]
 
 def run(ctx: dict, command: list[str] | None = None) -> dict:
     cmd = command or default_command()
